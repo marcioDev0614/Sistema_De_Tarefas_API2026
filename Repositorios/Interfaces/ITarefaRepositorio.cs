@@ -1,0 +1,17 @@
+﻿using SistemaDeTarefasAPI2026.Models;
+
+namespace SistemaDeTarefasAPI2026.Repositorios.Interfaces
+{
+    public interface ITarefaRepositorio
+    {
+        Task<List<TarefaModel>> BuscarTodasTarefas();
+
+        Task<TarefaModel> BuscarPorId(int id);
+
+        Task<TarefaModel> Adicionar(TarefaModel tarefa);
+
+        Task<TarefaModel> Arualizar(TarefaModel tarefa, int id);
+
+        Task<bool> Apagar(int id);
+    }
+}
