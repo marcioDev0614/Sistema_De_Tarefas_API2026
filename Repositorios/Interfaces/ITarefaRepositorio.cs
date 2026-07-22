@@ -10,7 +10,7 @@ namespace SistemaDeTarefasAPI2026.Repositorios.Interfaces
 
         Task<TarefaModel> Adicionar(TarefaModel tarefa);
 
-        Task<TarefaModel> Arualizar(TarefaModel tarefa, int id);
+        Task<TarefaModel> Atualizar(TarefaModel tarefa, int id);
 
         Task<bool> Apagar(int id);
     }
