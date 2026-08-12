@@ -18,8 +18,8 @@ namespace SistemaDeTarefasAPI2026.Controllers
         [HttpGet]
         public async Task<ActionResult<List<TarefaModel>>> BuscarTodasTarefas()
         {
-            List<TarefaModel> list = await _tarefaRepositorio.BuscarTodasTarefas();
-            return list;
+            List<TarefaModel> tarefas = await _tarefaRepositorio.BuscarTodasTarefas();
+            return Ok(tarefas);
         }
 
         [HttpGet("{id}")]
@@ -34,8 +34,8 @@ namespace SistemaDeTarefasAPI2026.Controllers
 
         public async Task<ActionResult<TarefaModel>> Cadastrar([FromBody] TarefaModel tarefaModel)
         {
-            await _tarefaRepositorio.Adicionar(tarefaModel);
-            return Ok(tarefaModel);
+            TarefaModel tarefa =  await _tarefaRepositorio.Adicionar(tarefaModel);
+            return Ok(tarefa);
         }
 
         [HttpPut("{id}")]
@@ -47,7 +47,6 @@ namespace SistemaDeTarefasAPI2026.Controllers
         }
 
         [HttpDelete("id")]
-
         public async Task<ActionResult<TarefaModel>> Apagar(int id)
         {
             bool apagado =  await _tarefaRepositorio.Apagar(id);

@@ -28,7 +28,7 @@ namespace SistemaDeTarefasAPI2026.Repositorios.Interfaces
                 throw new Exception($"Tarefa para o Id: {id} não foi localizada no banco de dados.");
             }
 
-            _sistemaTarefasDbContext.Remove(tarefaPorId);
+            _sistemaTarefasDbContext.Tarefas.Remove(tarefaPorId);
             await _sistemaTarefasDbContext.SaveChangesAsync();
             return true;
         }
@@ -46,6 +46,8 @@ namespace SistemaDeTarefasAPI2026.Repositorios.Interfaces
             tarefaPorId.Nome = tarefa.Nome;
             tarefaPorId.Descricao = tarefa.Descricao;
             tarefaPorId.Status = tarefa.Status;
+            tarefaPorId.UsuarioId = tarefa.UsuarioId;
+
             _sistemaTarefasDbContext.Update(tarefaPorId);
             await _sistemaTarefasDbContext.SaveChangesAsync();
             return tarefaPorId;
@@ -53,12 +55,16 @@ namespace SistemaDeTarefasAPI2026.Repositorios.Interfaces
 
         public async Task<TarefaModel> BuscarPorId(int id)
         {
-            return await _sistemaTarefasDbContext.Tarefas.FirstOrDefaultAsync(x => x.Id == id);
+            return await _sistemaTarefasDbContext.Tarefas
+                .Include(x => x.Usuario)
+                .FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<List<TarefaModel>> BuscarTodasTarefas()
         {
-            return await _sistemaTarefasDbContext.Tarefas.ToListAsync();
+            return await _sistemaTarefasDbContext.Tarefas
+                .Include (x => x.Usuario)
+                .ToListAsync();
         }
     }
 }

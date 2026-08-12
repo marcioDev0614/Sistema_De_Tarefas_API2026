@@ -2,6 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SistemaDeTarefasAPI2026.Data;
 using SistemaDeTarefasAPI2026.Repositorios.Interfaces;
+using Refit;
+using SistemaDeTarefasAPI2026.Integracao.Refit;
+using SistemaDeTarefasAPI2026.Integracao.Interfaces;
+using SistemaDeTarefasAPI2026.Integracao;
 
 namespace SistemaDeTarefasAPI2026
 {
@@ -23,6 +27,12 @@ namespace SistemaDeTarefasAPI2026
 
             builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
             builder.Services.AddScoped<ITarefaRepositorio, TarefaRepositorio>();
+            builder.Services.AddScoped<IViaCepIntegracao, ViaCepIntegracao>();
+
+            builder.Services.AddRefitClient<IViaCepIntegracaoRefit>().ConfigureHttpClient(c =>
+            {
+                c.BaseAddress = new Uri("https://viacep.com.br");
+            });
 
             var app = builder.Build();
 
